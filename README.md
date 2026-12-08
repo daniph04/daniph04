@@ -2,6 +2,11 @@
 
 IT + AI double major at Carroll University, graduating in May 2027. I work across product, solutions, and applied AI, with projects using Python, TypeScript, Next.js, Supabase, and SQL.
 
+## Open source
+
+- **[prosperity-fidelity](https://github.com/daniph04/prosperity-fidelity)**: replays an official IMC Prosperity 4 result through the community backtester and measures where they disagree. On my four official runs (rounds 1-4) the replay lands within 0.4% of the official PnL in three rounds and 2.1% in the fourth. MIT.
+- **[prosperity4btest](https://github.com/nabayansaha/imc-prosperity-4-backtester)**, the open-source backtester Prosperity 4 participants use: proposed fixes for [position limits lost in 5.0.0](https://github.com/nabayansaha/imc-prosperity-4-backtester/pull/6), [the documented CLI usage](https://github.com/nabayansaha/imc-prosperity-4-backtester/pull/7) and [importing official logs](https://github.com/nabayansaha/imc-prosperity-4-backtester/pull/8).
+
 ## Selected work
 
 <table>
