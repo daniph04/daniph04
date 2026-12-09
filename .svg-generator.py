@@ -86,7 +86,7 @@ def write(name, svg):
 # ---------------------------------------------------------------- hero terminal
 W = 1280
 body, y = [], 84
-s, t = typed(40, y, "./boot --user daniph04", 0.6); body.append(s)
+s, t = typed(40, y, "./boot", 0.6); body.append(s)
 y += 30
 for msg in ["investcircles.com is live", "tenerifenextacademy.com is live", "status: open to work"]:
     body.append(show(40, y, f'<tspan fill="{GRAY}">[ </tspan><tspan fill="{G}">OK</tspan><tspan fill="{GRAY}"> ]</tspan><tspan fill="{INK}"> {esc(msg)}</tspan>', t))
@@ -131,9 +131,9 @@ y += 30
 body.append(show(40, y, f'<tspan fill="{G}">open to work</tspan><tspan fill="{INK}"> · product, solutions and applied AI roles · graduating May 2027</tspan>', t))
 t += 0.5
 y += 44
-s, t = typed(40, y, "open daniph04.github.io", t); body.append(s)
-body.append(show(40 + len("daniel@carroll:~$ open daniph04.github.io  ") * cw(18), y, f'<tspan fill="{DIM}"># chat with DANI, my AI</tspan>', t))
-body.append(cursor(40 + len("daniel@carroll:~$ open daniph04.github.io  # chat with DANI, my AI ") * cw(18), y, t))
+s, t = typed(40, y, "./dani --chat", t); body.append(s)
+body.append(show(40 + len("daniel@carroll:~$ ./dani --chat  ") * cw(18), y, f'<tspan fill="{DIM}"># click to talk to my AI</tspan>', t))
+body.append(cursor(40 + len("daniel@carroll:~$ ./dani --chat  # click to talk to my AI ") * cw(18), y, t))
 H = int(y + 40)
 write("terminal.svg", window(W, H, "daniel@carroll: ~ — zsh", "\n".join(body),
       "Terminal running neofetch: Daniel Peña Hartwig, IT + AI at Carroll University, graduating May 2027. "
@@ -182,7 +182,7 @@ for i, (slug, name, desc, tags, status) in enumerate(cards):
 
 # ---------------------------------------------------------------- open source
 b, y = [], 84
-s, t = typed(40, y, "git log --author=daniph04 --oneline", 0.4); b.append(s)
+s, t = typed(40, y, "git log --oneline", 0.4); b.append(s)
 rows = [
     ("repo ", "prosperity-fidelity", "how much can you trust your IMC Prosperity 4 backtest? · MIT"),
     ("PR #6", "prosperity4btest   ", "restore position limits for rounds 0-4 (regression in 5.0.0)"),
