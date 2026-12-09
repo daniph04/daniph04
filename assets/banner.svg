@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Daniel Peña Hartwig. IT + AI at Carroll University, class of 2027. Product, applied AI and quantitative trading.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="0.55" stop-color="#101a33"/>
+      <stop offset="1" stop-color="#0d2b2f"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.045"/>
+    </pattern>
+    <style>
+      .name{font:700 58px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#f8fafc;letter-spacing:-1px}
+      .tag{font:500 22px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#94a3b8}
+      .chip{font:600 15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#e2e8f0}
+      .trace{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s ease-out forwards}
+      .area{opacity:0;animation:show 1.2s ease-out 2.4s forwards}
+      .dot{opacity:0;animation:show .4s ease-out 3.1s forwards, pulse 2s ease-in-out 3.5s infinite}
+      @keyframes draw{to{stroke-dashoffset:0}}
+      @keyframes show{to{opacity:1}}
+      @keyframes pulse{50%{r:9}}
+    </style>
+  </defs>
+  <rect width="1280" height="320" rx="18" fill="url(#bg)"/>
+  <rect width="1280" height="320" rx="18" fill="url(#grid)"/>
+
+  <!-- price line, right side -->
+  <g transform="translate(790,40) scale(0.82,1)">
+    <path class="area" d="M0 210 L40 196 L80 202 L120 170 L160 178 L200 150 L240 158 L280 122 L320 132 L360 98 L400 106 L440 70 L480 52 L520 30 L520 240 L0 240 Z" fill="url(#fade)"/>
+    <path class="trace" d="M0 210 L40 196 L80 202 L120 170 L160 178 L200 150 L240 158 L280 122 L320 132 L360 98 L400 106 L440 70 L480 52 L520 30" fill="none" stroke="url(#line)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle class="dot" cx="520" cy="30" r="6" fill="#34d399"/>
+  </g>
+
+  <text x="72" y="140" class="name">Daniel Peña Hartwig</text>
+  <text x="74" y="184" class="tag">IT + AI @ Carroll University ’27 · Product · Applied AI · Trading</text>
+
+  <g transform="translate(74,222)">
+    <rect width="150" height="40" rx="20" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="75" y="26" text-anchor="middle" class="chip">Python</text>
+    <rect x="164" width="170" height="40" rx="20" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="249" y="26" text-anchor="middle" class="chip">TypeScript</text>
+    <rect x="348" width="150" height="40" rx="20" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="423" y="26" text-anchor="middle" class="chip">Next.js</text>
+    <rect x="512" width="150" height="40" rx="20" fill="#34d399" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.5"/>
+    <text x="587" y="26" text-anchor="middle" class="chip" style="fill:#6ee7b7">Madrid ⇄ WI</text>
+  </g>
+</svg>
