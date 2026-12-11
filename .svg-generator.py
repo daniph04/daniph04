@@ -88,7 +88,7 @@ W = 1280
 body, y = [], 84
 s, t = typed(40, y, "./boot", 0.6); body.append(s)
 y += 30
-for msg in ["investcircles.com is live", "tenerifenextacademy.com is live", "status: open to work"]:
+for msg in ["loaded internship: damecode", "tenerifenextacademy.com is live", "status: open to work"]:
     body.append(show(40, y, f'<tspan fill="{GRAY}">[ </tspan><tspan fill="{G}">OK</tspan><tspan fill="{GRAY}"> ]</tspan><tspan fill="{INK}"> {esc(msg)}</tspan>', t))
     t += 0.28; y += 28
 y += 22
@@ -111,7 +111,8 @@ info = [
     ("Uni", "Carroll University · IT + AI · May 2027"),
     ("Code", "Python · TypeScript · SQL"),
     ("Stack", "Next.js · React · Supabase · Vercel"),
-    ("Shipped", "investcircles.com · tenerifenextacademy.com"),
+    ("Intern", "IT & AI · damecode · 2026"),
+    ("Live", "tenerifenextacademy.com"),
     ("Sports", "ski · swimming · triathlon"),
     ("Speaks", "Spanish · English · German (B2)"),
     ("Status", "● open to work"),
@@ -128,7 +129,7 @@ t = t + 0.6 + 0.09 * len(info)
 y = iy + 50
 s, t = typed(40, y, "cat status.txt", t); body.append(s)
 y += 30
-body.append(show(40, y, f'<tspan fill="{G}">open to work</tspan><tspan fill="{INK}"> · product, solutions and applied AI roles · graduating May 2027</tspan>', t))
+body.append(show(40, y, f'<tspan fill="{G}">open to work</tspan><tspan fill="{INK}"> · solutions, consulting, applied AI and product roles · May 2027</tspan>', t))
 t += 0.5
 y += 44
 s, t = typed(40, y, "./dani --chat", t); body.append(s)
@@ -137,8 +138,8 @@ body.append(cursor(40 + len("daniel@carroll:~$ ./dani --chat  # click to talk to
 H = int(y + 40)
 write("terminal.svg", window(W, H, "daniel@carroll: ~ — zsh", "\n".join(body),
       "Terminal running neofetch: Daniel Peña Hartwig, IT + AI at Carroll University, graduating May 2027. "
-      "Python, TypeScript, SQL; Next.js, React, Supabase, Vercel. Shipped investcircles.com and tenerifenextacademy.com. "
-      "Sports: ski, swimming, triathlon. Speaks Spanish, English and German (B2). Open to work in product, solutions and applied AI roles."))
+      "Python, TypeScript, SQL; Next.js, React, Supabase, Vercel. IT & AI intern at damecode in 2026; tenerifenextacademy.com is live. "
+      "Sports: ski, swimming, triathlon. Speaks Spanish, English and German (B2). Open to work in solutions, consulting, applied AI and product roles."))
 
 # ---------------------------------------------------------------- buttons
 for name, text in [("btn-dani", "chat with DANI"), ("btn-terminal", "terminal mode"),
@@ -154,17 +155,17 @@ for name, text in [("btn-dani", "chat with DANI"), ("btn-terminal", "terminal mo
 # ---------------------------------------------------------------- project cards
 cards = [
     ("investcircles", "InvestCircles",
-     "A portfolio app where friends talk about their investments in private circles and choose exactly what the others can see. Web and iOS.",
-     "next.js · typescript · supabase · ios", "live · investcircles.com"),
+     "A web and iOS app where friends discuss their investments in private circles and choose what the others see. Archived as a case study.",
+     "next.js · typescript · supabase · ios", "archived · case study"),
     ("tenerife-next-academy", "Tenerife Next Academy",
-     "Website for a football academy in Tenerife, in English and Spanish, with news, a contact form and analytics. I still look after it.",
+     "Website for a football training-trip programme in Tenerife, in English and Spanish, with news and a contact form. I still look after it.",
      "next.js · typescript · mdx · vercel", "live · tenerifenextacademy.com"),
     ("cisco-campus-network", "Campus network",
      "Network for a four-building university campus in Cisco Packet Tracer: nine VLANs, about 520 connections, DHCP and routing between VLANs.",
      "packet tracer · vlans · ipv4 · dhcp", "course project · December 2025"),
     ("imc-prosperity-4", "IMC Prosperity 4",
-     "Python trading algorithms for five rounds of IMC Prosperity 4, a global trading competition. Finalist: #750 of 18,803 teams.",
-     "python · backtesting · order books", "finalist · top 4%"),
+     "Python trading algorithms for five rounds of IMC Prosperity 4, a global competition in a simulated market. Solo entry: #750 of 18,803.",
+     "python · backtesting · order books", "solo · top 4%"),
 ]
 for i, (slug, name, desc, tags, status) in enumerate(cards):
     CWD, CH = 640, 340
@@ -185,9 +186,9 @@ b, y = [], 84
 s, t = typed(40, y, "git log --oneline", 0.4); b.append(s)
 rows = [
     ("repo ", "prosperity-fidelity", "how much can you trust your IMC Prosperity 4 backtest? · MIT"),
-    ("PR #6", "prosperity4btest   ", "restore position limits for rounds 0-4 (regression in 5.0.0)"),
-    ("PR #7", "prosperity4btest   ", "make `prosperity4btest <algorithm> <days>` work again"),
-    ("PR #8", "prosperity4btest   ", "support Prosperity 4 submission logs"),
+    ("PR #6", "prosperity4btest   ", "restore position limits for rounds 0-4 (regression in 5.0.0) · open"),
+    ("PR #7", "prosperity4btest   ", "make `prosperity4btest <algorithm> <days>` work again · open"),
+    ("PR #8", "prosperity4btest   ", "support Prosperity 4 submission logs · open"),
 ]
 for k, (tag, repo, msg) in enumerate(rows):
     y += 32
@@ -195,7 +196,7 @@ for k, (tag, repo, msg) in enumerate(rows):
 H2 = y + 34
 write("oss.svg", window(W, H2, "~/open-source — git", "\n".join(b),
       "Open source: prosperity-fidelity, a tool that measures how far a local IMC Prosperity 4 backtest is from the official result (MIT), "
-      "and three pull requests to the community backtester prosperity4btest.", rain=False))
+      "and three open pull requests to the community backtester prosperity4btest.", rain=False))
 
 # ---------------------------------------------------------------- offline (sports)
 b = []
