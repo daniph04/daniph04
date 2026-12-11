@@ -1,4 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="44" viewBox="0 0 200 44" role="img" aria-label="chat with DANI">
-<rect x="0.5" y="0.5" width="199" height="43" rx="9" fill="#020403" stroke="#00ff9c" stroke-opacity="0.55"/>
-<text x="18" y="28" xml:space="preserve" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace' font-size="17"><tspan fill="#6b8f7f">$ </tspan><tspan fill="#00ff9c">chat with DANI</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" width="188" height="46" viewBox="0 0 188 46" role="img" aria-label="Chat with DANI">
+<rect x="0.75" y="0.75" width="186.5" height="44.5" rx="22.0" fill="#ececf1" stroke="#ececf1" stroke-width="1.5"/><defs><radialGradient id="orb" cx="50%" cy="50%" r="50%" fx="36%" fy="30%">
+  <stop offset="0" stop-color="#ffffff"/><stop offset="0.06" stop-color="#ffffff"/><stop offset="0.16" stop-color="#bdf4ff"/>
+  <stop offset="0.48" stop-color="#60a5fa"/><stop offset="1" stop-color="#6d28d9"/></radialGradient>
+<linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc" stop-opacity="0"/><stop offset="0.7" stop-color="#7dd3fc" stop-opacity="0.9"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/></linearGradient>
+<linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs><circle cx="31" cy="23.0" r="10" fill="url(#orb)"/>
+<text x="50" y="28.5" font-family='Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif' font-size="16" font-weight="500" fill="#0b0c10">Chat with DANI</text>
 </svg>
