@@ -1,10 +1,10 @@
 <a href="https://daniph04.github.io"><img src="assets/hero.svg" width="100%" alt="Daniel Peña Hartwig. IT and AI at Carroll University, open to work from May 2027. IT and AI intern at damecode, automation with ten business functions; builds and maintains the Tenerife Next Academy website; top 4% in IMC Prosperity 4 and author of prosperity-fidelity. Click to chat with DANI."></a>
 
 <p align="center">
-  <a href="https://daniph04.github.io"><img src="assets/btn-dani.svg" height="44" alt="Chat with DANI"></a>
-  <a href="https://daniph04.github.io/work/"><img src="assets/btn-work.svg" height="44" alt="Projects and experience"></a>
-  <a href="https://daniph04.github.io/terminal/"><img src="assets/btn-terminal.svg" height="44" alt="Terminal"></a>
-  <a href="https://www.linkedin.com/in/daniel-pena-hartwig/"><img src="assets/btn-linkedin.svg" height="44" alt="LinkedIn"></a>
+  <a href="https://daniph04.github.io"><img src="assets/btn-dani.svg" height="36" alt="Chat with DANI"></a>
+  <a href="https://daniph04.github.io/work/"><img src="assets/btn-work.svg" height="36" alt="Projects and experience"></a>
+  <a href="https://daniph04.github.io/terminal/"><img src="assets/btn-terminal.svg" height="36" alt="Terminal"></a>
+  <a href="https://www.linkedin.com/in/daniel-pena-hartwig/"><img src="assets/btn-linkedin.svg" height="36" alt="LinkedIn"></a>
 </p>
 
 <img src="assets/label-work.svg" width="100%" alt="Experience and projects">
