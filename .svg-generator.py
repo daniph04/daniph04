@@ -1,238 +1,215 @@
-# Generates the animated terminal SVGs used in the profile README.
+# Generates the SVG images used in the profile README, in the same style as the DANI site
+# (dark background, blue and violet orb, clean cards).
 # Run: python3 .svg-generator.py   (writes into assets/)
 import html, os, random, textwrap
 
 random.seed(7)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets") + "/"
-FONT = 'ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace'
-G, GRAY, DIM, INK, CYAN = "#00ff9c", "#94a3b8", "#6b8f7f", "#d1fae5", "#22d3ee"
+SANS = 'Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif'
+MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'
+BG, PANEL, PANEL2, LINE, LINE2 = "#0b0c10", "#14161c", "#1a1d24", "#252932", "#333844"
+INK, SOFT, MUTE, ACC, ACC2, AMBER = "#ececf1", "#c5c8d0", "#8a909c", "#7dd3fc", "#a78bfa", "#fcd34d"
 
 
 def esc(s):
     return html.escape(s, quote=False)
 
 
-def cw(size):  # monospace character width
-    return size * 0.605
-
-
-def matrix(w, h, n=26, op=0.16):
-    chars = "アカサタナハマヤラワ0123456789ABCDEF<>/{}=+*$#"
-    out = []
-    for i in range(n):
-        x = int(i * w / n + random.uniform(0, 18))
-        spans = "".join(f'<tspan x="{x}" dy="20">{esc(random.choice(chars))}</tspan>' for _ in range(random.randint(10, 22)))
-        dur, start = random.uniform(7, 16), random.uniform(-h, 0)
-        out.append(f'<g opacity="{op:.2f}"><text font-family=\'{FONT}\' font-size="15" fill="{G}">{spans}'
-                   f'<animateTransform attributeName="transform" type="translate" from="0 {start:.0f}" to="0 {h + 40:.0f}" dur="{dur:.1f}s" repeatCount="indefinite"/></text></g>')
-    return "\n".join(out)
-
-
-def window(W, H, title, body, label, rain=True):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(label)}">
-<defs>
-  <filter id="glow" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <radialGradient id="vg" cx="50%" cy="45%" r="75%"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.85"/></radialGradient>
-  <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity="0.28"/></pattern>
-  <clipPath id="win"><rect width="{W}" height="{H}" rx="14"/></clipPath>
-</defs>
-<g clip-path="url(#win)">
-<rect width="{W}" height="{H}" fill="#020403"/>
-{matrix(W, H, n=max(8, W // 50)) if rain else ""}
-<rect width="{W}" height="{H}" fill="url(#vg)"/>
-<rect width="{W}" height="40" fill="#07110c"/>
-<circle cx="24" cy="20" r="6.5" fill="#ff5f57"/><circle cx="46" cy="20" r="6.5" fill="#febc2e"/><circle cx="68" cy="20" r="6.5" fill="#28c840"/>
-<text x="{W / 2}" y="25" text-anchor="middle" font-family='{FONT}' font-size="13" fill="{DIM}">{esc(title)}</text>
-<line x1="0" y1="40" x2="{W}" y2="40" stroke="{G}" stroke-opacity="0.25"/>
-{body}
-<rect width="{W}" height="{H}" fill="url(#scan)"/>
-</g>
-<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="none" stroke="{G}" stroke-opacity="0.35"/>
-</svg>'''
-
-
-def prompt(path="~"):
-    return (f'<tspan fill="{G}">daniel@carroll</tspan><tspan fill="{GRAY}">:</tspan>'
-            f'<tspan fill="{CYAN}">{esc(path)}</tspan><tspan fill="{GRAY}">$ </tspan>')
-
-
-def typed(x, y, cmd, delay, size=18, path="~", speed=0.06):
-    plen = len(f"daniel@carroll:{path}$ ")
-    c = cw(size)
-    dur = max(0.2, len(cmd) * speed)
-    cid = f"c{int(delay * 100)}_{int(y)}_{int(x)}"
-    vals = ";".join(f"{(plen + k) * c:.0f}" for k in range(len(cmd) + 1))
-    return (f'<clipPath id="{cid}"><rect x="{x - 2}" y="{y - size - 4}" height="{size + 12}" width="{plen * c:.0f}">'
-            f'<animate attributeName="width" begin="{delay:.2f}s" dur="{dur:.2f}s" fill="freeze" calcMode="discrete" values="{vals}"/></rect></clipPath>'
-            f'<g opacity="0"><animate attributeName="opacity" to="1" begin="{max(0, delay - 0.35):.2f}s" dur="0.01s" fill="freeze"/>'
-            f'<text x="{x}" y="{y}" clip-path="url(#{cid})" font-family=\'{FONT}\' font-size="{size}">{prompt(path)}<tspan fill="#ffffff">{esc(cmd)}</tspan></text></g>'
-            ), delay + dur + 0.25
-
-
-def show(x, y, markup, delay, size=18, extra=""):
-    return (f'<g opacity="0"><animate attributeName="opacity" to="1" begin="{delay:.2f}s" dur="0.25s" fill="freeze"/>'
-            f'<text x="{x}" y="{y}" xml:space="preserve" font-family=\'{FONT}\' font-size="{size}" {extra}>{markup}</text></g>')
-
-
-def cursor(x, y, delay, size=18):
-    return (f'<rect x="{x:.0f}" y="{y - size + 2}" width="{size * 0.55:.0f}" height="{size + 2}" fill="{G}" opacity="0">'
-            f'<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.01;0.5;0.51;1" dur="1s" begin="{delay:.2f}s" repeatCount="indefinite"/></rect>')
+def text_w(s, size, mono=False):  # rough width, for sizing pills and buttons
+    return len(s) * size * (0.61 if mono else 0.52)
 
 
 def write(name, svg):
     open(OUT + name, "w").write(svg)
 
 
-# ---------------------------------------------------------------- hero terminal
-W = 1280
-body, y = [], 84
-s, t = typed(40, y, "./boot", 0.6); body.append(s)
-y += 30
-for msg in ["loaded internship: damecode", "tenerifenextacademy.com is live", "status: open to work"]:
-    body.append(show(40, y, f'<tspan fill="{GRAY}">[ </tspan><tspan fill="{G}">OK</tspan><tspan fill="{GRAY}"> ]</tspan><tspan fill="{INK}"> {esc(msg)}</tspan>', t))
-    t += 0.28; y += 28
-y += 22
-s, t = typed(40, y, "neofetch", t + 0.2); body.append(s)
-y += 40
-pix = ["####   ####   #   #",
-       "#   #  #   #  #   #",
-       "#   #  ####   #####",
-       "#   #  #      #   #",
-       "####   #      #   #"]
-P, ay = 16, y + 6
-for r, row in enumerate(pix):
-    for c, ch in enumerate(row):
-        if ch == "#":
-            body.append(f'<rect x="{44 + c * P}" y="{ay + r * P}" width="{P - 2}" height="{P - 2}" rx="2" fill="{G}" opacity="0">'
-                        f'<animate attributeName="opacity" to="1" begin="{t + 0.02 * (r + c):.2f}s" dur="0.2s" fill="freeze"/></rect>')
-info = [
-    ("", f'<tspan fill="{G}" font-weight="700">daniel</tspan><tspan fill="#ffffff">@</tspan><tspan fill="{G}" font-weight="700">carroll</tspan>'),
-    ("", '<tspan fill="#3f6b57">--------------------</tspan>'),
-    ("Uni", "Carroll University · IT + AI · May 2027"),
-    ("Code", "Python · TypeScript · SQL"),
-    ("Stack", "Next.js · React · Supabase · Vercel"),
-    ("Intern", "IT & AI · damecode · 2026"),
-    ("Live", "tenerifenextacademy.com"),
-    ("Sports", "ski · swimming · triathlon"),
-    ("Speaks", "Spanish · English · German (B2)"),
-    ("Status", "● open to work"),
-]
-for i, (k, v) in enumerate(info):
-    val_color = G if k == "Status" else INK
-    mk = v if not k else f'<tspan fill="{G}" font-weight="700">{k}</tspan><tspan fill="{GRAY}">: </tspan><tspan fill="{val_color}">{esc(v)}</tspan>'
-    body.append(show(390, y + i * 27, mk, t + 0.35 + 0.09 * i, size=17))
-iy = y + len(info) * 27 + 6
-cols = ["#ff5f57", "#febc2e", "#28c840", CYAN, "#818cf8", "#e879f9", G, "#ffffff"]
-blocks = "".join(f'<rect x="{390 + j * 34}" y="{iy - 14}" width="30" height="18" rx="2" fill="{c}"/>' for j, c in enumerate(cols))
-body.append(f'<g opacity="0"><animate attributeName="opacity" to="1" begin="{t + 0.35 + 0.09 * len(info):.2f}s" dur="0.3s" fill="freeze"/>{blocks}</g>')
-t = t + 0.6 + 0.09 * len(info)
-y = iy + 50
-s, t = typed(40, y, "cat status.txt", t); body.append(s)
-y += 30
-body.append(show(40, y, f'<tspan fill="{G}">open to work</tspan><tspan fill="{INK}"> · solutions, consulting, applied AI and product roles · May 2027</tspan>', t))
-t += 0.5
-y += 44
-s, t = typed(40, y, "./dani --chat", t); body.append(s)
-body.append(show(40 + len("daniel@carroll:~$ ./dani --chat  ") * cw(18), y, f'<tspan fill="{DIM}"># click to talk to my AI</tspan>', t))
-body.append(cursor(40 + len("daniel@carroll:~$ ./dani --chat  # click to talk to my AI ") * cw(18), y, t))
-H = int(y + 40)
-write("terminal.svg", window(W, H, "daniel@carroll: ~ — zsh", "\n".join(body),
-      "Terminal running neofetch: Daniel Peña Hartwig, IT + AI at Carroll University, graduating May 2027. "
-      "Python, TypeScript, SQL; Next.js, React, Supabase, Vercel. IT & AI intern at damecode in 2026; tenerifenextacademy.com is live. "
-      "Sports: ski, swimming, triathlon. Speaks Spanish, English and German (B2). Open to work in solutions, consulting, applied AI and product roles."))
+ORB_DEFS = '''<radialGradient id="orb" cx="50%" cy="50%" r="50%" fx="36%" fy="30%">
+  <stop offset="0" stop-color="#ffffff"/><stop offset="0.06" stop-color="#ffffff"/><stop offset="0.16" stop-color="#bdf4ff"/>
+  <stop offset="0.48" stop-color="#60a5fa"/><stop offset="1" stop-color="#6d28d9"/></radialGradient>
+<linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc" stop-opacity="0"/><stop offset="0.7" stop-color="#7dd3fc" stop-opacity="0.9"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/></linearGradient>
+<linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>'''
+
+
+def orb(cx, cy, r, breathe=True, ring=True):
+    anim = (f'<animateTransform attributeName="transform" type="scale" values="1;1.045;1" dur="5s" repeatCount="indefinite"/>' if breathe else "")
+    rg = ""
+    if ring:
+        rr = r * 1.13
+        rg = (f'<g transform="translate({cx} {cy})"><circle r="{rr:.1f}" fill="none" stroke="#7dd3fc" stroke-opacity="0.18" stroke-width="1.5"/>'
+              f'<circle r="{rr:.1f}" fill="none" stroke="url(#ring)" stroke-width="2.5" stroke-dasharray="{rr * 1.6:.0f} {rr * 6.4:.0f}" stroke-linecap="round">'
+              f'<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="6s" repeatCount="indefinite"/></circle></g>')
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r * 1.25:.0f}" fill="#3b82f6" opacity="0.28" filter="url(#blur)"/>'
+            f'<circle cx="{cx + r * 0.5:.0f}" cy="{cy + r * 0.4:.0f}" r="{r:.0f}" fill="#7c3aed" opacity="0.22" filter="url(#blur)"/>'
+            + rg +
+            f'<g transform="translate({cx} {cy})"><g>{anim}<circle r="{r}" fill="url(#orb)"/></g></g>')
+
+
+def fade(markup, delay):
+    return (f'<g opacity="0"><animate attributeName="opacity" to="1" begin="{delay:.2f}s" dur="0.6s" fill="freeze"/>'
+            f'<animateTransform attributeName="transform" type="translate" from="0 8" to="0 0" begin="{delay:.2f}s" dur="0.6s" fill="freeze"/>{markup}</g>')
+
+
+def t(x, y, s, size, fill=INK, weight=400, font=SANS, extra=""):
+    return f'<text x="{x}" y="{y}" font-family=\'{font}\' font-size="{size}" font-weight="{weight}" fill="{fill}" {extra}>{s}</text>'
+
+
+def frame(W, H, body, label, glow=True):
+    g = (f'<ellipse cx="{W * 0.82:.0f}" cy="{H * 0.1:.0f}" rx="{W * 0.38:.0f}" ry="{H * 0.55:.0f}" fill="#7dd3fc" opacity="0.07" filter="url(#blur)"/>'
+         f'<ellipse cx="{W * 0.95:.0f}" cy="{H * 0.7:.0f}" rx="{W * 0.3:.0f}" ry="{H * 0.5:.0f}" fill="#a78bfa" opacity="0.07" filter="url(#blur)"/>') if glow else ""
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(label)}">
+<defs>{ORB_DEFS}<clipPath id="clip"><rect width="{W}" height="{H}" rx="22"/></clipPath></defs>
+<g clip-path="url(#clip)"><rect width="{W}" height="{H}" fill="{BG}"/>{g}
+{body}
+</g>
+<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="22" fill="none" stroke="{LINE}"/>
+</svg>'''
+
+
+# ---------------------------------------------------------------- hero
+W, H = 1280, 590
+b = []
+pill = "Open to work · May 2027"
+pw = text_w(pill, 15) + 52
+b.append(fade(f'<rect x="72" y="62" width="{pw:.0f}" height="34" rx="17" fill="{PANEL}" stroke="{LINE2}"/>'
+              f'<circle cx="92" cy="79" r="5" fill="{ACC}"><animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/></circle>'
+              + t(106, 84.5, esc(pill), 15, SOFT, 500), 0.1))
+b.append(fade(t(72, 152, "IT &amp; AI · CARROLL UNIVERSITY", 15, ACC, 500, MONO, 'letter-spacing="2.5"'), 0.25))
+b.append(fade(t(70, 216, "Daniel Peña Hartwig", 60, INK, 700, SANS, 'letter-spacing="-1.5"'), 0.35))
+b.append(fade(t(72, 262, "I like understanding how people work and building", 24, SOFT) + t(72, 296, "practical tools that make their tasks easier.", 24, SOFT), 0.5))
+facts = ["IT &amp; AI intern at damecode · automation with ten business functions",
+         "I build and maintain the Tenerife Next Academy website",
+         "Top 4% in IMC Prosperity 4 · open-source prosperity-fidelity"]
+for i, f in enumerate(facts):
+    y = 352 + i * 34
+    b.append(fade(f'<rect x="72" y="{y - 7}" width="14" height="2.5" rx="1.2" fill="url(#line)"/>' + t(100, y, f, 19, MUTE), 0.65 + 0.12 * i))
+b.append(orb(1040, 250, 112))
+# a DANI-style message box that cycles through example questions
+qs = ["What did Daniel do in his internship?", "How does he use AI in his work?", "Where can I see his projects?"]
+cyc = 12
+qmark = ""
+for i, q in enumerate(qs):
+    k0, k1, k2, k3 = i / 3, i / 3 + 0.02, (i + 1) / 3 - 0.02, (i + 1) / 3
+    qmark += (f'<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{k0:.3f};{k1:.3f};{k2:.3f};{k3:.3f};1" dur="{cyc}s" begin="1.4s" repeatCount="indefinite"/>'
+              + t(104, 515, f"Ask DANI: “{esc(q)}”", 19, MUTE) + '</g>')
+box = (f'<rect x="72" y="476" width="{W - 144}" height="62" rx="24" fill="{PANEL}" stroke="{LINE2}"/>'
+       + qmark +
+       f'<g transform="translate({W - 172} 507)" fill="none" stroke="{SOFT}" stroke-width="1.8" stroke-linecap="round"><rect x="-4" y="-11" width="8" height="14" rx="4"/><path d="M-9 -1a9 9 0 0 0 18 0M0 8v4"/></g>'
+       f'<circle cx="{W - 116}" cy="507" r="20" fill="{INK}"/>'
+       f'<path d="M{W - 116} 516V498M{W - 123} 505l7-7 7 7" fill="none" stroke="{BG}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>')
+b.append(fade(box, 1.0))
+b.append(fade(t(W / 2, 568, "Click to chat with DANI, the assistant on my site", 14, MUTE, 400, SANS, 'text-anchor="middle"'), 1.2))
+write("hero.svg", frame(W, H, "\n".join(b),
+      "Daniel Peña Hartwig. IT and AI at Carroll University, open to work from May 2027. IT and AI intern at damecode, automation with ten business functions; "
+      "builds and maintains the Tenerife Next Academy website; top 4% in IMC Prosperity 4 and author of prosperity-fidelity. Click to chat with DANI."))
 
 # ---------------------------------------------------------------- buttons
-for name, text in [("btn-dani", "chat with DANI"), ("btn-terminal", "terminal mode"),
-                   ("btn-linkedin", "linkedin"), ("btn-carroll", "carroll it + ai ’27")]:
-    size, padx = 17, 18
-    w = int(padx * 2 + cw(size) * (len(text) + 2))
-    h = 44
-    write(name + ".svg", f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(text)}">
-<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="9" fill="#020403" stroke="{G}" stroke-opacity="0.55"/>
-<text x="{padx}" y="28" xml:space="preserve" font-family='{FONT}' font-size="{size}"><tspan fill="{DIM}">$ </tspan><tspan fill="{G}">{esc(text)}</tspan></text>
+def button(name, label, primary=False, icon=False):
+    size, h = 16, 46
+    w = int(text_w(label, size) + 44 + (28 if icon else 0))
+    fill, stroke, color = (INK, INK, BG) if primary else (PANEL, LINE2, INK)
+    x = 22 + (28 if icon else 0)
+    ic = ""
+    if icon:
+        ic = f'<defs>{ORB_DEFS}</defs><circle cx="31" cy="{h / 2}" r="10" fill="url(#orb)"/>'
+    write(name, f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(label)}">
+<rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="{h / 2 - 1}" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>{ic}
+<text x="{x}" y="{h / 2 + 5.5}" font-family='{SANS}' font-size="{size}" font-weight="500" fill="{color}">{esc(label)}</text>
 </svg>''')
 
-# ---------------------------------------------------------------- project cards
+
+button("btn-dani.svg", "Chat with DANI", primary=True, icon=True)
+button("btn-work.svg", "Projects and experience")
+button("btn-terminal.svg", "Terminal")
+button("btn-linkedin.svg", "LinkedIn")
+
+# ---------------------------------------------------------------- section labels
+def label(name, text, w=1280):
+    write(name, f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="44" viewBox="0 0 {w} 44" role="img" aria-label="{html.escape(text)}">
+<defs><linearGradient id="fadeline" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{LINE2}"/><stop offset="1" stop-color="{LINE2}" stop-opacity="0"/></linearGradient></defs>
+<text x="4" y="28" font-family='{MONO}' font-size="14" font-weight="500" letter-spacing="2.5" fill="{MUTE}">{esc(text.upper())}</text>
+<rect x="{text_w(text, 14, True) + 2.5 * len(text) + 24:.0f}" y="23" width="{w}" height="1" fill="url(#fadeline)"/>
+</svg>''')
+
+
+label("label-work.svg", "Experience and projects")
+label("label-offline.svg", "Outside of work")
+
+# ---------------------------------------------------------------- cards
+TAG = {"accent": ACC, "violet": "#c4b5fd", "amber": AMBER, "soft": SOFT}
 cards = [
-    ("investcircles", "InvestCircles",
-     "A web and iOS app where friends discuss their investments in private circles and choose what the others see. Archived as a case study.",
-     "next.js · typescript · supabase · ios", "archived · case study"),
-    ("tenerife-next-academy", "Tenerife Next Academy",
-     "Website for a football training-trip programme in Tenerife, in English and Spanish, with news and a contact form. I still look after it.",
-     "next.js · typescript · mdx · vercel", "live · tenerifenextacademy.com"),
-    ("cisco-campus-network", "Campus network",
-     "Network for a four-building university campus in Cisco Packet Tracer: nine VLANs, about 520 connections, DHCP and routing between VLANs.",
-     "packet tracer · vlans · ipv4 · dhcp", "course project · December 2025"),
-    ("imc-prosperity-4", "IMC Prosperity 4",
-     "Python trading algorithms for five rounds of IMC Prosperity 4, a global competition in a simulated market. Solo entry: #750 of 18,803.",
-     "python · backtesting · order books", "solo · top 4%"),
+    ("damecode", "INTERNSHIP", "accent", "IT &amp; AI intern · damecode", "Jun – Jul 2026 · for Grupo Herencia",
+     "Interviewed ten business functions, then built Excel/VBA finance workflows, tender and HR document tools and support reports, all reviewed by people.",
+     "Details on my site"),
+    ("tenerife-next-academy", "LIVE WEBSITE", "accent", "Tenerife Next Academy", "Since Nov 2024 · Next.js · TypeScript · Vercel",
+     "Bilingual website for a football training-trip programme. I shape the content and enquiry journey, build it with AI coding tools and keep it running.",
+     "Read the case study"),
+    ("investcircles", "PRODUCT CASE · ARCHIVED", "amber", "InvestCircles", "Mar – Aug 2026 · Next.js · Supabase · iOS",
+     "My idea for discussing investments in private groups, choosing what each group sees. I defined the product and directed an AI-assisted build.",
+     "Read the case study"),
+    ("imc-prosperity-4", "SIMULATION · TOP 4%", "violet", "IMC Prosperity 4", "2026 · Python · solo entry",
+     "Algorithms for five rounds of a simulated trading market. Solo entry as Tomato Cartel: 750th of 18,803. In the last round I dropped six of ten categories.",
+     "Read the case study"),
+    ("prosperity-fidelity", "OPEN SOURCE", "violet", "prosperity-fidelity", "Python · MIT · 3 open pull requests upstream",
+     "Replays an official IMC Prosperity run with the community backtester and shows where trades, positions and PnL start to differ.",
+     "View the repository"),
+    ("cisco-campus-network", "ACADEMIC SIMULATION", "soft", "Campus network", "Dec 2025 · Cisco Packet Tracer",
+     "A four-building university network with nine VLANs, about 520 connections, DHCP and routing between VLANs, checked with switch output and ping tests.",
+     "Read the case study"),
 ]
-for i, (slug, name, desc, tags, status) in enumerate(cards):
-    CWD, CH = 640, 340
-    d0 = 0.3 + 0.15 * i
+for i, (slug, tag, tone, title, meta, desc, cta) in enumerate(cards):
+    CW, CH = 640, 330
+    col = TAG[tone]
     b = []
-    s, t = typed(28, 80, f"cat {slug}.txt", d0, size=17, path="~/projects", speed=0.035); b.append(s)
-    b.append(show(28, 132, esc(name), t, size=32, extra=f'fill="{G}" font-weight="700" filter="url(#glow)"'))
-    lines = textwrap.wrap(desc, 46)
+    tw = text_w(tag, 12.5, True) + 1.2 * len(tag)
+    b.append(f'<circle cx="{CW - 70}" cy="70" r="70" fill="{col}" opacity="0.10" filter="url(#soft)"/>')
+    b.append(orb(CW - 70, 70, 24, breathe=False, ring=False).replace('filter="url(#blur)"', 'filter="url(#soft)"'))
+    b.append(fade(f'<rect x="34" y="36" width="{tw + 18:.0f}" height="28" rx="14" fill="none" stroke="{col}" stroke-opacity="0.45"/>'
+                  + t(48, 55, esc(tag), 12.5, col, 500, MONO, 'letter-spacing="1.2"'), 0.15))
+    b.append(fade(t(34, 124, title, 32, INK, 700, SANS, 'letter-spacing="-0.6"'), 0.25))
+    b.append(fade(t(34, 156, esc(meta), 16, MUTE), 0.32))
+    lines = textwrap.wrap(desc, 54)
     assert len(lines) <= 3, (slug, lines)
-    for j, line in enumerate(lines):
-        b.append(show(28, 176 + j * 30, esc(line), t + 0.15 + 0.08 * j, size=20, extra=f'fill="{INK}"'))
-    b.append(show(28, 284, esc(tags), t + 0.5, size=16, extra=f'fill="{DIM}"'))
-    b.append(show(28, 316, f'<tspan fill="{G}">● </tspan><tspan fill="#ffffff">{esc(status)}</tspan>', t + 0.6, size=17))
-    write(f"p-{slug}.svg", window(CWD, CH, f"~/projects/{slug}", "\n".join(b), f"{name}: {desc} {status}.", rain=False))
+    b.append(fade("".join(t(34, 202 + j * 29, esc(line), 19, SOFT) for j, line in enumerate(lines)), 0.4))
+    b.append(fade(t(34, 298, f"{esc(cta)} →", 16, ACC, 500), 0.5))
+    write(f"p-{slug}.svg", frame(CW, CH, "\n".join(b), f"{title.replace('&amp;', '&')}. {tag.title()}. {meta}. {desc}", glow=False))
 
-# ---------------------------------------------------------------- open source
-b, y = [], 84
-s, t = typed(40, y, "git log --oneline", 0.4); b.append(s)
-rows = [
-    ("repo ", "prosperity-fidelity", "how much can you trust your IMC Prosperity 4 backtest? · MIT"),
-    ("PR #6", "prosperity4btest   ", "restore position limits for rounds 0-4 (regression in 5.0.0) · open"),
-    ("PR #7", "prosperity4btest   ", "make `prosperity4btest <algorithm> <days>` work again · open"),
-    ("PR #8", "prosperity4btest   ", "support Prosperity 4 submission logs · open"),
-]
-for k, (tag, repo, msg) in enumerate(rows):
-    y += 32
-    b.append(show(40, y, f'<tspan fill="#febc2e">{esc(tag)}</tspan>  <tspan fill="{G}">{esc(repo)}</tspan>  <tspan fill="{INK}">{esc(msg)}</tspan>', t + 0.12 * k))
-H2 = y + 34
-write("oss.svg", window(W, H2, "~/open-source — git", "\n".join(b),
-      "Open source: prosperity-fidelity, a tool that measures how far a local IMC Prosperity 4 backtest is from the official result (MIT), "
-      "and three open pull requests to the community backtester prosperity4btest.", rain=False))
-
-# ---------------------------------------------------------------- offline (sports)
+# ---------------------------------------------------------------- outside of work
+W3, H3 = 1280, 250
 b = []
-s, t = typed(40, 84, "ls ~/offline", 0.4); b.append(s)
-top, colw = 112, W // 3
-# ski: mountain + falling snow
-x0 = 0
-mount = f"M{x0 + 70},{top + 150} L{x0 + 170},{top + 40} L{x0 + 215},{top + 92} L{x0 + 255},{top + 62} L{x0 + 350},{top + 150} Z"
-snowcap = f"M{x0 + 150},{top + 63} L{x0 + 170},{top + 40} L{x0 + 190},{top + 63} L{x0 + 178},{top + 57} L{x0 + 170},{top + 66} L{x0 + 161},{top + 57} Z"
+colw = W3 / 3
+icons_y = 40
+# skiing: a mountain with falling snow
+cx = colw / 2
+mount = f"M{cx - 110},{icons_y + 120} L{cx - 30},{icons_y + 24} L{cx + 10},{icons_y + 70} L{cx + 40},{icons_y + 46} L{cx + 110},{icons_y + 120}"
 flakes = ""
-for _ in range(26):
-    fx, fd, fdel = random.uniform(x0 + 60, x0 + 360), random.uniform(3, 6), random.uniform(0, 6)
-    flakes += (f'<rect x="{fx:.0f}" y="{top}" width="3" height="3" fill="#ffffff" opacity="0.7">'
-               f'<animateTransform attributeName="transform" type="translate" values="0 -10;{random.uniform(-14, 14):.0f} 150" dur="{fd:.1f}s" begin="-{fdel:.1f}s" repeatCount="indefinite"/></rect>')
-b.append(f'<g><path d="{mount}" fill="none" stroke="{G}" stroke-width="2.5" stroke-linejoin="round"/><path d="{snowcap}" fill="{G}" opacity="0.8"/>{flakes}</g>')
+for _ in range(22):
+    fx, fd, fdel = random.uniform(cx - 120, cx + 120), random.uniform(3.5, 7), random.uniform(0, 7)
+    flakes += (f'<circle cx="{fx:.0f}" cy="{icons_y}" r="{random.uniform(1.2, 2.4):.1f}" fill="#ffffff" opacity="0.65">'
+               f'<animateTransform attributeName="transform" type="translate" values="0 -6;{random.uniform(-12, 12):.0f} 124" dur="{fd:.1f}s" begin="-{fdel:.1f}s" repeatCount="indefinite"/></circle>')
+b.append(f'<path d="{mount}" fill="none" stroke="url(#line)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>{flakes}')
 # swimming: moving waves
-x1 = colw
-wave = lambda yy, amp: " ".join(f"{'M' if k == 0 else 'L'}{x1 - 40 + k * 8},{yy + amp * (1 if (k // 3) % 2 else -1) * (1 if k % 3 == 1 else 0.4):.1f}" for k in range(80))
-b.append(f'<clipPath id="swimclip"><rect x="{x1 + 40}" y="{top}" width="{colw - 80}" height="160"/></clipPath>'
-         f'<g clip-path="url(#swimclip)">'
-         + "".join(f'<path d="{wave(top + 60 + k * 30, 9 - k * 2)}" fill="none" stroke="{G}" stroke-width="{2.5 - k * 0.6:.1f}" opacity="{1 - k * 0.3:.1f}">'
-                   f'<animateTransform attributeName="transform" type="translate" values="0 0;-48 0" dur="{1.6 + k * 0.6:.1f}s" repeatCount="indefinite"/></path>' for k in range(3))
-         + f'<circle cx="{x1 + colw / 2}" cy="{top + 50}" r="9" fill="#ffffff"><animate attributeName="cy" values="{top + 50};{top + 56};{top + 50}" dur="1.6s" repeatCount="indefinite"/></circle></g>')
-# triathlon: swim → bike → run progress
-x2 = 2 * colw + 40
-segw = (colw - 80) / 3
-for k, (lab, col) in enumerate([("swim", CYAN), ("bike", "#febc2e"), ("run", G)]):
-    sx = x2 + k * segw
-    b.append(f'<rect x="{sx + 4:.0f}" y="{top + 70}" width="{segw - 8:.0f}" height="14" rx="3" fill="none" stroke="{col}" stroke-opacity="0.5"/>'
-             f'<rect x="{sx + 4:.0f}" y="{top + 70}" width="0" height="14" rx="3" fill="{col}">'
-             f'<animate attributeName="width" values="0;0;{segw - 8:.0f};{segw - 8:.0f};0" keyTimes="0;{k / 3:.2f};{(k + 1) / 3:.2f};0.95;1" dur="6s" repeatCount="indefinite"/></rect>'
-             f'<text x="{sx + segw / 2:.0f}" y="{top + 118}" text-anchor="middle" font-family=\'{FONT}\' font-size="17" fill="{col}">{lab}</text>')
-b.append(f'<text x="{x2 + (colw - 80) / 2:.0f}" y="{top + 50}" text-anchor="middle" font-family=\'{FONT}\' font-size="15" fill="{DIM}">swim → bike → run</text>')
-for k, lab in enumerate(["ski/", "swimming/", "triathlon/"]):
-    b.append(show(k * colw + colw / 2, top + 196, esc(lab), t + 0.15 * k, size=22, extra=f'fill="{G}" font-weight="700" text-anchor="middle"'))
-H3 = top + 232
-write("offline.svg", window(W, H3, "~/offline", "\n".join(b), "Outside of code: ski, swimming and triathlon.", rain=False))
+cx = colw * 1.5
+wave = lambda yy, amp: " ".join(f"{'M' if k == 0 else 'L'}{cx - 170 + k * 8},{yy + amp * (1 if (k // 3) % 2 else -1) * (1 if k % 3 == 1 else 0.4):.1f}" for k in range(60))
+b.append(f'<clipPath id="sw"><rect x="{cx - 120}" y="{icons_y}" width="240" height="130"/></clipPath><g clip-path="url(#sw)">'
+         + "".join(f'<path d="{wave(icons_y + 62 + k * 26, 9 - k * 2)}" fill="none" stroke="url(#line)" stroke-width="{3 - k * 0.7:.1f}" opacity="{1 - k * 0.28:.2f}">'
+                   f'<animateTransform attributeName="transform" type="translate" values="0 0;-48 0" dur="{1.8 + k * 0.6:.1f}s" repeatCount="indefinite"/></path>' for k in range(3))
+         + f'<circle cx="{cx}" cy="{icons_y + 46}" r="9" fill="url(#orb)"><animate attributeName="cy" values="{icons_y + 46};{icons_y + 52};{icons_y + 46}" dur="1.8s" repeatCount="indefinite"/></circle></g>')
+# triathlon and marathon: swim, bike, run bars filling in turn
+cx = colw * 2.5
+segw = 70
+for k, (lab, c) in enumerate([("swim", ACC), ("bike", "#93c5fd"), ("run", ACC2)]):
+    sx = cx - 1.5 * segw - 8 + k * (segw + 8)
+    b.append(f'<rect x="{sx:.0f}" y="{icons_y + 62}" width="{segw}" height="12" rx="6" fill="none" stroke="{c}" stroke-opacity="0.45"/>'
+             f'<rect x="{sx:.0f}" y="{icons_y + 62}" width="0" height="12" rx="6" fill="{c}">'
+             f'<animate attributeName="width" values="0;0;{segw};{segw};0" keyTimes="0;{k / 3:.2f};{(k + 1) / 3:.2f};0.95;1" dur="6s" repeatCount="indefinite"/></rect>'
+             + t(sx + segw / 2, icons_y + 104, lab, 15, MUTE, 400, MONO, 'text-anchor="middle"'))
+for k, (title, sub) in enumerate([("Skiing", "winter sport"), ("Swimming", "NCAA Division III swimmer at Carroll"), ("Triathlon", "swim, bike and run")]):
+    x = colw * k + colw / 2
+    b.append(fade(t(x, icons_y + 164, title, 22, INK, 600, SANS, 'text-anchor="middle"') + t(x, icons_y + 192, sub, 16, MUTE, 400, SANS, 'text-anchor="middle"'), 0.2 + 0.12 * k))
+for k in (1, 2):
+    b.append(f'<rect x="{colw * k:.0f}" y="44" width="1" height="{H3 - 88}" fill="{LINE}"/>')
+write("offline.svg", frame(W3, H3, "\n".join(b), "Outside of work: skiing, swimming (NCAA Division III swimmer at Carroll) and triathlon."))
 
-print("ok", H, H2, H3)
+print("ok")
