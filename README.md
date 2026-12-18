@@ -28,23 +28,3 @@ During my internship at **damecode**, I interviewed people across ten business f
 | [Campus network](https://github.com/daniph04/cisco-campus-network-case-study) | A four-building network designed and tested in Cisco Packet Tracer for a university course. |
 
 [My pull requests to the community backtester →](https://github.com/nabayansaha/imc-prosperity-4-backtester/pulls?q=author%3Adaniph04)
-
-## Outside of work
-
-I'm also an **NCAA Division III swimmer at Carroll**. Skiing and triathlon are two of my other interests.
-
-<p align="center">
-  <img src="assets/offline-skiing.svg" width="270" alt="Skiing: time in the mountains.">
-  <img src="assets/offline-swimming.svg" width="270" alt="Swimming: NCAA Division III at Carroll University.">
-  <img src="assets/offline-triathlon.svg" width="270" alt="Triathlon: swimming, cycling and running.">
-</p>
-
-<details>
-<summary>Contribution animation</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daniph04/daniph04/output/github-snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/daniph04/daniph04/output/github-snake.svg" width="100%" alt="A snake moving through my GitHub contribution graph">
-</picture>
-
-</details>
