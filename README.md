@@ -15,6 +15,7 @@
   <a href="https://github.com/daniph04/imc-prosperity-4-case-study"><img src="assets/p-imc-prosperity-4.svg" width="49%" alt="IMC Prosperity 4: Python algorithms in a simulated trading market. Solo entry as Tomato Cartel, 750th of 18,803."></a>
   <a href="https://github.com/daniph04/prosperity-fidelity"><img src="assets/p-prosperity-fidelity.svg" width="49%" alt="prosperity-fidelity: open-source tool that shows where a local IMC Prosperity backtest differs from the official run. Three open pull requests upstream."></a>
   <a href="https://github.com/daniph04/investcircles-case-study"><img src="assets/p-investcircles.svg" width="49%" alt="InvestCircles: app for discussing investments in private groups. Archived case study."></a>
+  <a href="https://daniph04.github.io/title-odds/"><img src="assets/p-title-odds.svg" width="49%" alt="Title Odds: who wins your fantasy basketball league, and which trade changes that. Graded on 11 NBA seasons."></a>
   <a href="https://github.com/daniph04/cisco-campus-network-case-study"><img src="assets/p-cisco-campus-network.svg" width="49%" alt="Campus network in Cisco Packet Tracer: four buildings, nine VLANs, about 520 connections."></a>
 </p>
 

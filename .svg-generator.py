@@ -1,7 +1,8 @@
-# Generates the SVG images used in the profile README, in the same style as the DANI site
-# (dark background, blue and violet orb, clean cards).
-# Run: python3 .svg-generator.py   (writes into assets/)
-import html, os, random, textwrap
+# Generates the SVG images used in the profile README and in every project README, in the same style
+# as the DANI site (dark background, blue and violet orb, clean cards).
+# Run: python3 .svg-generator.py            writes the profile images into assets/
+#      python3 .svg-generator.py ../repos   also writes ../repos/<project>/assets/banner.svg and its buttons
+import html, os, random, sys, textwrap
 
 random.seed(7)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets") + "/"
@@ -23,7 +24,7 @@ def write(name, svg):
     open(OUT + name, "w").write(svg)
 
 
-ORB_DEFS = '''<radialGradient id="orb" cx="50%" cy="50%" r="50%" fx="36%" fy="30%">
+ORB_DEFS = '''<radialGradient id="orb" cx="36%" cy="30%" r="94.8%">
   <stop offset="0" stop-color="#ffffff"/><stop offset="0.06" stop-color="#ffffff"/><stop offset="0.16" stop-color="#bdf4ff"/>
   <stop offset="0.48" stop-color="#60a5fa"/><stop offset="1" stop-color="#6d28d9"/></radialGradient>
 <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc" stop-opacity="0"/><stop offset="0.7" stop-color="#7dd3fc" stop-opacity="0.9"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/></linearGradient>
@@ -46,9 +47,9 @@ def orb(cx, cy, r, breathe=True, ring=True):
             f'<g transform="translate({cx} {cy})"><g>{anim}<circle r="{r}" fill="url(#orb)"/></g></g>')
 
 
-def fade(markup, delay):
-    return (f'<g opacity="0"><animate attributeName="opacity" to="1" begin="{delay:.2f}s" dur="0.6s" fill="freeze"/>'
-            f'<animateTransform attributeName="transform" type="translate" from="0 8" to="0 0" begin="{delay:.2f}s" dur="0.6s" fill="freeze"/>{markup}</g>')
+def fade(markup, delay):  # only a small slide: the text must be readable even where SVG animation is paused
+    return (f'<g><animateTransform attributeName="transform" type="translate" values="0 8;0 0" begin="0s" dur="{0.4 + delay:.2f}s" '
+            f'calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1" fill="freeze"/>{markup}</g>')
 
 
 def t(x, y, s, size, fill=INK, weight=400, font=SANS, extra=""):
@@ -91,7 +92,7 @@ cyc = 12
 qmark = ""
 for i, q in enumerate(qs):
     k0, k1, k2, k3 = i / 3, i / 3 + 0.02, (i + 1) / 3 - 0.02, (i + 1) / 3
-    qmark += (f'<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{k0:.3f};{k1:.3f};{k2:.3f};{k3:.3f};1" dur="{cyc}s" begin="1.4s" repeatCount="indefinite"/>'
+    qmark += (f'<g opacity="{1 if i == 0 else 0}"><animate attributeName="opacity" values="{'1;1;1;1;0;0' if i == 0 else '0;0;1;1;0;0'}" keyTimes="0;{k0:.3f};{k1:.3f};{k2:.3f};{k3:.3f};1" dur="{cyc}s" begin="0s" repeatCount="indefinite"/>'
               + t(104, 515, f"Ask DANI: “{esc(q)}”", 19, MUTE) + '</g>')
 box = (f'<rect x="72" y="476" width="{W - 144}" height="62" rx="24" fill="{PANEL}" stroke="{LINE2}"/>'
        + qmark +
@@ -105,7 +106,7 @@ write("hero.svg", frame(W, H, "\n".join(b),
       "builds and maintains the Tenerife Next Academy website; top 4% in IMC Prosperity 4 and author of prosperity-fidelity. Click to chat with DANI."))
 
 # ---------------------------------------------------------------- buttons
-def button(name, label, primary=False, icon=False):
+def button(name, label, primary=False, icon=False, out=None):
     size, h = 16, 46
     w = int(text_w(label, size) + 44 + (28 if icon else 0))
     fill, stroke, color = (INK, INK, BG) if primary else (PANEL, LINE2, INK)
@@ -113,9 +114,9 @@ def button(name, label, primary=False, icon=False):
     ic = ""
     if icon:
         ic = f'<defs>{ORB_DEFS}</defs><circle cx="31" cy="{h / 2}" r="10" fill="url(#orb)"/>'
-    write(name, f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(label)}">
+    (out or write)(name, f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(label)}">
 <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="{h / 2 - 1}" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>{ic}
-<text x="{x}" y="{h / 2 + 5.5}" font-family='{SANS}' font-size="{size}" font-weight="500" fill="{color}">{esc(label)}</text>
+<text x="{(x + w - 22) / 2:.0f}" y="{h / 2 + 5.5}" text-anchor="middle" font-family='{SANS}' font-size="{size}" font-weight="500" fill="{color}">{esc(label)}</text>
 </svg>''')
 
 
@@ -154,6 +155,9 @@ cards = [
     ("prosperity-fidelity", "OPEN SOURCE", "violet", "prosperity-fidelity", "Python · MIT · 3 open pull requests upstream",
      "Replays an official IMC Prosperity run with the community backtester and shows where trades, positions and PnL start to differ.",
      "View the repository"),
+    ("title-odds", "LIVE · OPEN SOURCE", "accent", "Title Odds", "Dec 2026 · Python · JavaScript · NBA data",
+     "Tells you who wins your fantasy basketball league and which trade changes that. Plays out the season thousands of times. Graded on 11 NBA seasons.",
+     "Open it"),
     ("cisco-campus-network", "ACADEMIC SIMULATION", "soft", "Campus network", "Dec 2025 · Cisco Packet Tracer",
      "A four-building university network with nine VLANs, about 520 connections, DHCP and routing between VLANs, checked with switch output and ping tests.",
      "Read the case study"),
@@ -165,7 +169,7 @@ for i, (slug, tag, tone, title, meta, desc, cta) in enumerate(cards):
     tw = text_w(tag, 12.5, True) + 1.2 * len(tag)
     b.append(f'<circle cx="{CW - 70}" cy="70" r="70" fill="{col}" opacity="0.10" filter="url(#soft)"/>')
     b.append(orb(CW - 70, 70, 24, breathe=False, ring=False).replace('filter="url(#blur)"', 'filter="url(#soft)"'))
-    b.append(fade(f'<rect x="34" y="36" width="{tw + 18:.0f}" height="28" rx="14" fill="none" stroke="{col}" stroke-opacity="0.45"/>'
+    b.append(fade(f'<rect x="34" y="36" width="{tw + 28:.0f}" height="28" rx="14" fill="none" stroke="{col}" stroke-opacity="0.45"/>'
                   + t(48, 55, esc(tag), 12.5, col, 500, MONO, 'letter-spacing="1.2"'), 0.15))
     b.append(fade(t(34, 124, title, 32, INK, 700, SANS, 'letter-spacing="-0.6"'), 0.25))
     b.append(fade(t(34, 156, esc(meta), 16, MUTE), 0.32))
@@ -211,5 +215,59 @@ for k, (title, sub) in enumerate([("Skiing", "winter sport"), ("Swimming", "NCAA
 for k in (1, 2):
     b.append(f'<rect x="{colw * k:.0f}" y="44" width="1" height="{H3 - 88}" fill="{LINE}"/>')
 write("offline.svg", frame(W3, H3, "\n".join(b), "Outside of work: skiing, swimming (NCAA Division III swimmer at Carroll) and triathlon."))
+
+# ---------------------------------------------------------------- one banner and its buttons for each project README
+projects = {
+    "title-odds": ("LIVE · OPEN SOURCE", "accent", "Title Odds", "Python · JavaScript · runs in your browser",
+                   ["Who wins your fantasy basketball league,", "and which trade changes that."],
+                   [("11", "NBA seasons in the exam"), ("1,320", "test leagues"), ("+2.9 pts", "title odds from one trade")],
+                   [("btn-open", "Open Title Odds", 1), ("btn-video", "Watch the video", 0)]),
+    "tenerife-next-academy-case-study": ("LIVE WEBSITE · CASE STUDY", "accent", "Tenerife Next Academy", "Since Nov 2024 · Next.js · TypeScript · Vercel",
+                   ["Bilingual website for a football training-trip", "programme, from the first idea to launch."],
+                   [("2", "languages"), ("34", "routes in the build"), ("Live", "since Nov 2024")],
+                   [("btn-open", "Visit the website", 1), ("btn-docs", "What I did", 0)]),
+    "imc-prosperity-4-case-study": ("SIMULATION · TOP 4%", "violet", "IMC Prosperity 4", "2026 · Python · solo entry as Tomato Cartel",
+                   ["Five rounds of algorithmic trading in a", "simulated market, and what the tests got wrong."],
+                   [("750th", "of 18,803 entries"), ("5", "rounds"), ("6 of 10", "categories dropped")],
+                   [("btn-rounds", "Round by round", 1), ("btn-audit", "Backtest audit", 0)]),
+    "prosperity-fidelity": ("OPEN SOURCE · MIT", "violet", "prosperity-fidelity", "Python 3.10+ · command line",
+                   ["How much can you trust your", "IMC Prosperity 4 backtest?"],
+                   [("99.7%", "of fills matched, round 1"), ("4", "official runs replayed"), ("3", "pull requests upstream")],
+                   [("btn-install", "Install", 1), ("btn-findings", "What I found", 0)]),
+    "investcircles-case-study": ("PRODUCT CASE · ARCHIVED", "amber", "InvestCircles", "Mar – Aug 2026 · Next.js · Supabase · iOS",
+                   ["Talk about investments in private groups,", "and choose what each group sees."],
+                   [("194", "automated tests passed"), ("2", "platforms: web and iOS"), ("Demo", "data only, no real users")],
+                   [("btn-video", "Watch the walkthrough", 1), ("btn-docs", "Product decisions", 0)]),
+    "cisco-campus-network-case-study": ("ACADEMIC SIMULATION", "soft", "Campus network", "Dec 2025 · Cisco Packet Tracer",
+                   ["A university network with four buildings,", "designed, configured and tested."],
+                   [("9", "VLANs"), ("~520", "wired connections"), ("0%", "packet loss in saved pings")],
+                   [("btn-pdf", "Open the PDF brief", 1), ("btn-plan", "VLAN plan", 0)]),
+}
+
+
+def banner(tag, tone, title, meta, lines, stats):
+    W, H, col = 1280, 440, TAG[tone]
+    tw = text_w(tag, 14, True) + 1.4 * len(tag)
+    size = 60 if len(title) < 20 else 54
+    b = [f'<rect x="72" y="52" width="{tw + 24:.0f}" height="34" rx="17" fill="{PANEL}" stroke="{col}" stroke-opacity="0.45"/>' + t(84 + 2, 74, esc(tag), 14, col, 500, MONO, 'letter-spacing="1.4"'),
+         fade(t(70, 156, esc(title), size, INK, 700, SANS, 'letter-spacing="-1.5"'), 0.1),
+         t(72, 192, esc(meta), 18, MUTE)]
+    b.append(fade("".join(t(72, 240 + 33 * i, esc(x), 25, SOFT) for i, x in enumerate(lines)), 0.25))
+    for i, (big, small) in enumerate(stats):
+        x, w = 72 + i * 278, 264
+        b.append(f'<rect x="{x}" y="306" width="{w}" height="90" rx="16" fill="{PANEL}" stroke="{LINE2}"/>' + t(x + 20, 346, esc(big), 28, INK, 600, SANS, 'letter-spacing="-0.6"') + t(x + 20, 374, esc(small), 15.5, MUTE))
+    b.append(orb(1062, 186, 96))
+    return frame(W, H, "\n".join(b), f"{title}. {tag.capitalize()}. {meta}. {' '.join(lines)} " + ", ".join(f"{a} {c}" for a, c in stats) + ".")
+
+
+if len(sys.argv) > 1:
+    for repo, (tag, tone, title, meta, lines, stats, buttons) in projects.items():
+        folder = os.path.join(sys.argv[1], repo, "docs" if repo == "title-odds" else "", "assets")
+        os.makedirs(folder, exist_ok=True)
+        save = lambda name, svg: open(os.path.join(folder, name), "w").write(svg)
+        save("banner.svg", banner(tag, tone, title, meta, lines, stats))
+        for name, text, main in buttons:
+            button(name + ".svg", text, primary=bool(main), out=save)
+        button("btn-dani.svg", "Chat with DANI" if repo == "title-odds" else "Ask DANI about it", icon=True, out=save)
 
 print("ok")
