@@ -141,7 +141,7 @@ label("label-offline.svg", "Outside of work")
 TAG = {"accent": ACC, "violet": "#c4b5fd", "amber": AMBER, "soft": SOFT}
 cards = [
     ("damecode", "INTERNSHIP", "accent", "IT &amp; AI intern · damecode", "Jun – Jul 2026 · for Grupo Herencia",
-     "Interviewed ten business functions, then built Excel/VBA finance workflows, tender and HR document tools and support reports, all reviewed by people.",
+     "Interviewed ten business functions, then built Excel/VBA finance workflows, tender and HR document tools and support reports, with human review.",
      "Details on my site"),
     ("tenerife-next-academy", "LIVE WEBSITE", "accent", "Tenerife Next Academy", "Since Nov 2024 · Next.js · TypeScript · Vercel",
      "Bilingual website for a football training-trip programme. I shape the content and enquiry journey, build it with AI coding tools and keep it running.",
@@ -156,7 +156,7 @@ cards = [
      "Replays an official IMC Prosperity run with the community backtester and shows where trades, positions and PnL start to differ.",
      "View the repository"),
     ("title-odds", "LIVE · OPEN SOURCE", "accent", "Title Odds", "Dec 2026 · Python · JavaScript · NBA data",
-     "Tells you who wins your fantasy basketball league and which trade changes that. Plays out the season thousands of times. Graded on 11 NBA seasons.",
+     "Estimates title chances in your fantasy basketball league and compares trades. Plays out the season thousands of times, using historical NBA data.",
      "Open it"),
     ("cisco-campus-network", "ACADEMIC SIMULATION", "soft", "Campus network", "Dec 2025 · Cisco Packet Tracer",
      "A four-building university network with nine VLANs, about 520 connections, DHCP and routing between VLANs, checked with switch output and ping tests.",
@@ -180,41 +180,55 @@ for i, (slug, tag, tone, title, meta, desc, cta) in enumerate(cards):
     write(f"p-{slug}.svg", frame(CW, CH, "\n".join(b), f"{title.replace('&amp;', '&')}. {tag.title()}. {meta}. {desc}", glow=False))
 
 # ---------------------------------------------------------------- outside of work
-W3, H3 = 1280, 250
-b = []
-colw = W3 / 3
-icons_y = 40
-# skiing: a mountain with falling snow
-cx = colw / 2
-mount = f"M{cx - 110},{icons_y + 120} L{cx - 30},{icons_y + 24} L{cx + 10},{icons_y + 70} L{cx + 40},{icons_y + 46} L{cx + 110},{icons_y + 120}"
-flakes = ""
-for _ in range(22):
-    fx, fd, fdel = random.uniform(cx - 120, cx + 120), random.uniform(3.5, 7), random.uniform(0, 7)
-    flakes += (f'<circle cx="{fx:.0f}" cy="{icons_y}" r="{random.uniform(1.2, 2.4):.1f}" fill="#ffffff" opacity="0.65">'
-               f'<animateTransform attributeName="transform" type="translate" values="0 -6;{random.uniform(-12, 12):.0f} 124" dur="{fd:.1f}s" begin="-{fdel:.1f}s" repeatCount="indefinite"/></circle>')
-b.append(f'<path d="{mount}" fill="none" stroke="url(#line)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>{flakes}')
-# swimming: moving waves
-cx = colw * 1.5
-wave = lambda yy, amp: " ".join(f"{'M' if k == 0 else 'L'}{cx - 170 + k * 8},{yy + amp * (1 if (k // 3) % 2 else -1) * (1 if k % 3 == 1 else 0.4):.1f}" for k in range(60))
-b.append(f'<clipPath id="sw"><rect x="{cx - 120}" y="{icons_y}" width="240" height="130"/></clipPath><g clip-path="url(#sw)">'
-         + "".join(f'<path d="{wave(icons_y + 62 + k * 26, 9 - k * 2)}" fill="none" stroke="url(#line)" stroke-width="{3 - k * 0.7:.1f}" opacity="{1 - k * 0.28:.2f}">'
-                   f'<animateTransform attributeName="transform" type="translate" values="0 0;-48 0" dur="{1.8 + k * 0.6:.1f}s" repeatCount="indefinite"/></path>' for k in range(3))
-         + f'<circle cx="{cx}" cy="{icons_y + 46}" r="9" fill="url(#orb)"><animate attributeName="cy" values="{icons_y + 46};{icons_y + 52};{icons_y + 46}" dur="1.8s" repeatCount="indefinite"/></circle></g>')
-# triathlon and marathon: swim, bike, run bars filling in turn
-cx = colw * 2.5
-segw = 70
-for k, (lab, c) in enumerate([("swim", ACC), ("bike", "#93c5fd"), ("run", ACC2)]):
-    sx = cx - 1.5 * segw - 8 + k * (segw + 8)
-    b.append(f'<rect x="{sx:.0f}" y="{icons_y + 62}" width="{segw}" height="12" rx="6" fill="none" stroke="{c}" stroke-opacity="0.45"/>'
-             f'<rect x="{sx:.0f}" y="{icons_y + 62}" width="0" height="12" rx="6" fill="{c}">'
-             f'<animate attributeName="width" values="0;0;{segw};{segw};0" keyTimes="0;{k / 3:.2f};{(k + 1) / 3:.2f};0.95;1" dur="6s" repeatCount="indefinite"/></rect>'
-             + t(sx + segw / 2, icons_y + 104, lab, 15, MUTE, 400, MONO, 'text-anchor="middle"'))
-for k, (title, sub) in enumerate([("Skiing", "winter sport"), ("Swimming", "NCAA Division III swimmer at Carroll"), ("Triathlon", "swim, bike and run")]):
-    x = colw * k + colw / 2
-    b.append(fade(t(x, icons_y + 164, title, 22, INK, 600, SANS, 'text-anchor="middle"') + t(x, icons_y + 192, sub, 16, MUTE, 400, SANS, 'text-anchor="middle"'), 0.2 + 0.12 * k))
-for k in (1, 2):
-    b.append(f'<rect x="{colw * k:.0f}" y="44" width="1" height="{H3 - 88}" fill="{LINE}"/>')
-write("offline.svg", frame(W3, H3, "\n".join(b), "Outside of work: skiing, swimming (NCAA Division III swimmer at Carroll) and triathlon."))
+# Separate cards wrap naturally in the README on a narrow screen. No progress bars:
+# these are interests, not claimed skill levels or race results.
+def sport_card(slug, title, subtitle, artwork, label, badge=None):
+    body = '<path d="M28 181H372" stroke="#252932"/>'
+    body += artwork
+    body += t(28, 220, title, 28, INK, 650, SANS, 'letter-spacing="-0.7"')
+    body += t(28, 251, subtitle, 17, SOFT)
+    if badge:
+        body += '<rect x="28" y="24" width="155" height="25" rx="12.5" fill="#122532" stroke="#7dd3fc" stroke-opacity="0.35"/>'
+        body += t(42, 41, esc(badge), 11.5, ACC, 600, MONO, 'letter-spacing="0.6"')
+    write(f'offline-{slug}.svg', frame(400, 280, body, label, glow=False))
+
+ski = '''<defs><linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1d3345"/><stop offset="1" stop-color="#0b0c10"/></linearGradient></defs>
+<circle cx="313" cy="47" r="17" fill="#a78bfa" opacity="0.15"/>
+<path d="M25 168L113 70L167 124L222 43L344 168Z" fill="url(#snow)"/>
+<path d="M25 168L113 70L167 124M147 147L222 43L344 168" fill="none" stroke="url(#line)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M197 79L222 43L250 81L229 73L218 83L208 72Z" fill="#c7e9fa" opacity="0.85"/>
+<path d="M95 91L113 70L139 96L118 86L111 95L105 87Z" fill="#c7e9fa" opacity="0.65"/>
+<path d="M241 101C279 115 205 119 232 135S288 151 254 166" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/>
+<circle cx="241" cy="101" r="4" fill="#bdf4ff"/>
+<g fill="#d5e6f4" opacity="0.4"><circle cx="69" cy="51" r="1.7"/><circle cx="156" cy="39" r="1.7"/><circle cx="309" cy="111" r="1.6"/><circle cx="284" cy="27" r="1.6"/></g>'''
+sport_card('skiing', 'Skiing', 'Time in the mountains', ski,
+           'Skiing. Time in the mountains. Illustration of snowy peaks and a ski trail.')
+
+swim = '''<defs><linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c2232"/><stop offset="1" stop-color="#102d43"/></linearGradient></defs>
+<path d="M27 169L89 67H337L372 169Z" fill="url(#pool)"/>
+<g stroke="#6e9ac4" stroke-opacity="0.45" stroke-dasharray="3 7" stroke-linecap="round" stroke-width="2.2"><path d="M73 169L121 67"/><path d="M173 169L188 67"/><path d="M270 169L255 67"/></g>
+<path d="M27 169L89 67M372 169L337 67" stroke="#7dd3fc" stroke-opacity="0.55" fill="none"/>
+<path d="M198 115L224 105L244 119M223 105L213 89L190 95" stroke="#bfddf5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="244" cy="103" r="7" fill="url(#orb)"/>
+<path d="M170 127Q183 120 195 127T220 127M213 141Q226 134 239 141T264 141" stroke="#7dd3fc" stroke-opacity="0.7" stroke-width="1.6" fill="none"/>
+<path d="M121 152L125 141M227 151L225 140M324 150L320 139" stroke="#0b0c10" stroke-width="4"/>'''
+sport_card('swimming', 'Swimming', 'Carroll University', swim,
+           'Swimming. NCAA Division III swimmer at Carroll University. Illustration of a swimmer in pool lanes.',
+           badge='NCAA DIVISION III')
+
+tri = '''<path d="M83 106H317" stroke="url(#line)" stroke-opacity="0.35" stroke-width="1.5"/>
+<g fill="#101820" stroke="#2d4254"><circle cx="80" cy="106" r="39"/><circle cx="200" cy="106" r="39"/><circle cx="320" cy="106" r="39"/></g>
+<g fill="none" stroke="#7dd3fc" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M57 115Q63 109 69 115T81 115T93 115T105 115M65 103L78 95L88 103M78 95L72 86L61 91"/>
+<circle cx="95" cy="94" r="4" fill="#7dd3fc" stroke="none"/>
+<circle cx="184" cy="114" r="10"/><circle cx="219" cy="114" r="10"/>
+<path d="M184 114L196 95L207 114H184M196 95L219 114L211 91H218M193 91H201"/>
+<circle cx="324" cy="85" r="4" fill="#7dd3fc" stroke="none"/>
+<path d="M322 96L313 106L300 103M322 96L331 105L342 105M320 99L325 113L338 125M325 113L313 119L307 132"/>
+</g>
+<g font-family='Inter,system-ui,sans-serif' font-size="11" fill="#8a909c" text-anchor="middle"><text x="80" y="164">SWIM</text><text x="200" y="164">BIKE</text><text x="320" y="164">RUN</text></g>'''
+sport_card('triathlon', 'Triathlon', 'Three sports. One challenge.', tri,
+           'Triathlon. Three sports, one challenge. Icons for swimming, cycling and running; no proficiency ratings.')
 
 # ---------------------------------------------------------------- one banner and its buttons for each project README
 projects = {
@@ -224,7 +238,7 @@ projects = {
                    [("btn-open", "Open Title Odds", 1), ("btn-video", "Watch the video", 0)]),
     "tenerife-next-academy-case-study": ("LIVE WEBSITE · CASE STUDY", "accent", "Tenerife Next Academy", "Since Nov 2024 · Next.js · TypeScript · Vercel",
                    ["Bilingual website for a football training-trip", "programme, from the first idea to launch."],
-                   [("2", "languages"), ("34", "routes in the build"), ("Live", "since Nov 2024")],
+                   [("2", "languages"), ("34", "routes, Aug 2026 build"), ("Live", "official website")],
                    [("btn-open", "Visit the website", 1), ("btn-docs", "What I did", 0)]),
     "imc-prosperity-4-case-study": ("SIMULATION · TOP 4%", "violet", "IMC Prosperity 4", "2026 · Python · solo entry as Tomato Cartel",
                    ["Five rounds of algorithmic trading in a", "simulated market, and what the tests got wrong."],
