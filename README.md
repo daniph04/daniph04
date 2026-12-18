@@ -22,6 +22,7 @@ During my internship at **damecode**, I interviewed people across ten business f
 
 | Project | What you can explore |
 | --- | --- |
+| [NBA Edge](https://github.com/daniph04/nba-edge) | Can a model beat the sportsbook? Player forecasts tested on **893,000 real prices**, with a live paper test and an honest answer: not proven yet. |
 | [prosperity-fidelity](https://github.com/daniph04/prosperity-fidelity) | A Python tool for comparing an official IMC trading run with a local replay, down to individual fills. |
 | [IMC Prosperity 4](https://github.com/daniph04/imc-prosperity-4-case-study) | My solo entry as Tomato Cartel: **750th of 18,803**, and the decisions behind five rounds of simulated trading. |
 | [InvestCircles](https://github.com/daniph04/investcircles-case-study) | An archived web and iOS product for discussing investments in private groups, with synthetic screenshots and a walkthrough. |
