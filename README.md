@@ -24,7 +24,6 @@ During my internship at **damecode**, I interviewed people across ten business f
 | --- | --- |
 | [prosperity-fidelity](https://github.com/daniph04/prosperity-fidelity) | A Python tool for comparing an official IMC trading run with a local replay, down to individual fills. |
 | [IMC Prosperity 4](https://github.com/daniph04/imc-prosperity-4-case-study) | My solo entry as Tomato Cartel: **750th of 18,803**, and the decisions behind five rounds of simulated trading. |
-| [InvestCircles](https://github.com/daniph04/investcircles-case-study) | An archived web and iOS product for discussing investments in private groups, with synthetic screenshots and a walkthrough. |
 | [Campus network](https://github.com/daniph04/cisco-campus-network-case-study) | A four-building network designed and tested in Cisco Packet Tracer for a university course. |
 
 [My pull requests to the community backtester →](https://github.com/nabayansaha/imc-prosperity-4-backtester/pulls?q=author%3Adaniph04)
