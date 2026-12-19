@@ -20,7 +20,12 @@ def text_w(s, size, mono=False):  # rough width, for sizing pills and buttons
     return len(s) * size * (0.61 if mono else 0.52)
 
 
-def write(name, svg):
+README = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "README.md")).read()
+
+
+def write(name, svg):  # only the images the profile README shows: cards and sections it dropped are not written
+    if name not in README:
+        return
     open(OUT + name, "w").write(svg)
 
 
