@@ -158,7 +158,7 @@ cards = [
      "Replays an official IMC Prosperity run with the community backtester and shows where trades, positions and PnL start to differ.",
      "View the repository"),
     ("title-odds", "LIVE · OPEN SOURCE", "accent", "Title Odds", "Dec 2026 · Python · JavaScript · NBA data",
-     "A quant model for fantasy basketball. It prices players, simulates the season and finds trades with an edge. Backtested on 11 NBA seasons.",
+     "Which trade really helps you win your fantasy basketball league? Tested on 11 past NBA seasons.",
      "Open it"),
     ("cisco-campus-network", "ACADEMIC SIMULATION", "soft", "Campus network", "Dec 2025 · Cisco Packet Tracer",
      "A four-building university network with nine VLANs, about 520 connections, DHCP and routing between VLANs, checked with switch output and ping tests.",
@@ -235,7 +235,7 @@ sport_card('triathlon', 'Triathlon', 'Three sports. One challenge.', tri,
 # ---------------------------------------------------------------- one banner and its buttons for each project README
 projects = {
     "title-odds": ("LIVE · OPEN SOURCE", "accent", "Title Odds", "Python · JavaScript · runs in your browser",
-                   ["A quant model for fantasy basketball.", "It prices players and finds trades with an edge."],
+                   ["Which trade really helps you win", "your fantasy basketball league?"],
                    [("11", "NBA seasons backtested"), ("1,320", "simulated leagues"), ("+3.2 pts", "title odds from one trade")],
                    [("btn-open", "Open Title Odds", 1), ("btn-video", "Watch the video", 0)]),
     "tenerife-next-academy-case-study": ("LIVE WEBSITE · CASE STUDY", "accent", "Tenerife Next Academy", "Since Nov 2024 · Next.js · TypeScript · Vercel",

@@ -15,7 +15,7 @@ During my internship at **damecode**, I interviewed people across ten business f
 
 <p align="center">
   <a href="https://github.com/daniph04/tenerife-next-academy-case-study"><img src="assets/p-tenerife-next-academy.svg" width="49%" alt="Tenerife Next Academy: the bilingual website I build and maintain for a football training-trip programme."></a>
-  <a href="https://daniph04.github.io/title-odds/"><img src="assets/p-title-odds.svg" width="49%" alt="Title Odds: a quant model for fantasy basketball. Try a demo league in your browser."></a>
+  <a href="https://daniph04.github.io/title-odds/"><img src="assets/p-title-odds.svg" width="49%" alt="Title Odds: which trade really helps you win your fantasy basketball league? Try a demo league in your browser."></a>
 </p>
 
 ## More of my work
