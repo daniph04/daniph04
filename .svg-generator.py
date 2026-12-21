@@ -83,10 +83,10 @@ b.append(fade(f'<rect x="72" y="62" width="{pw:.0f}" height="34" rx="17" fill="{
               + t(106, 84.5, esc(pill), 15, SOFT, 500), 0.1))
 b.append(fade(t(72, 152, "IT &amp; AI · CARROLL UNIVERSITY", 15, ACC, 500, MONO, 'letter-spacing="2.5"'), 0.25))
 b.append(fade(t(70, 216, "Daniel Peña Hartwig", 60, INK, 700, SANS, 'letter-spacing="-1.5"'), 0.35))
-b.append(fade(t(72, 262, "I like understanding how people work and building", 24, SOFT) + t(72, 296, "practical tools that make their tasks easier.", 24, SOFT), 0.5))
-facts = ["IT &amp; AI intern at damecode · automation with ten business functions",
+b.append(fade(t(72, 262, "I like understanding how people work and making", 24, SOFT) + t(72, 296, "their everyday tasks easier.", 24, SOFT), 0.5))
+facts = ["IT &amp; AI intern at damecode, summer 2026",
          "I build and maintain the Tenerife Next Academy website",
-         "Top 4% in IMC Prosperity 4 · open-source prosperity-fidelity"]
+         "750th of 18,803 in IMC Prosperity, a trading competition"]
 for i, f in enumerate(facts):
     y = 352 + i * 34
     b.append(fade(f'<rect x="72" y="{y - 7}" width="14" height="2.5" rx="1.2" fill="url(#line)"/>' + t(100, y, f, 19, MUTE), 0.65 + 0.12 * i))
@@ -107,8 +107,8 @@ box = (f'<rect x="72" y="476" width="{W - 144}" height="62" rx="24" fill="{PANEL
 b.append(fade(box, 1.0))
 b.append(fade(t(W / 2, 568, "Click to chat with DANI, the assistant on my site", 14, MUTE, 400, SANS, 'text-anchor="middle"'), 1.2))
 write("hero.svg", frame(W, H, "\n".join(b),
-      "Daniel Peña Hartwig. IT and AI at Carroll University, open to work from May 2027. IT and AI intern at damecode, automation with ten business functions; "
-      "builds and maintains the Tenerife Next Academy website; top 4% in IMC Prosperity 4 and author of prosperity-fidelity. Click to chat with DANI."))
+      "Daniel Peña Hartwig. IT and AI at Carroll University, open to work from May 2027. IT and AI intern at damecode, helped ten areas of a company with repetitive tasks; "
+      "builds and maintains the Tenerife Next Academy website; 750th of 18,803 in IMC Prosperity 4. Click to chat with DANI."))
 
 # ---------------------------------------------------------------- buttons
 def button(name, label, primary=False, icon=False, out=None):
@@ -149,7 +149,7 @@ cards = [
      "Interviewed ten business functions, then built Excel/VBA finance workflows, tender and HR document tools and support reports, with human review.",
      "Details on my site"),
     ("tenerife-next-academy", "LIVE WEBSITE", "accent", "Tenerife Next Academy", "Since Nov 2024 · Next.js · TypeScript · Vercel",
-     "Bilingual website for a football training-trip programme. I shape the content and enquiry journey, build it with AI coding tools and keep it running.",
+     "The English and Spanish website of a soccer training program. I build it with AI coding tools and keep it updated with the owner.",
      "Read the case study"),
     ("imc-prosperity-4", "SIMULATION · TOP 4%", "violet", "IMC Prosperity 4", "2026 · Python · solo entry",
      "Algorithms for five rounds of a simulated trading market. Solo entry as Tomato Cartel: 750th of 18,803. In the last round I dropped six of ten categories.",
@@ -239,20 +239,20 @@ projects = {
                    [("11", "NBA seasons backtested"), ("1,320", "simulated leagues"), ("+3.2 pts", "title odds from one trade")],
                    [("btn-open", "Open Title Odds", 1), ("btn-video", "Watch the video", 0)]),
     "tenerife-next-academy-case-study": ("LIVE WEBSITE · CASE STUDY", "accent", "Tenerife Next Academy", "Since Nov 2024 · Next.js · TypeScript · Vercel",
-                   ["Bilingual website for a football training-trip", "programme, from the first idea to launch."],
-                   [("2", "languages"), ("34", "routes, Aug 2026 build"), ("Live", "official website")],
+                   ["The website of a soccer training program,", "in English and Spanish."],
+                   [("2", "languages"), ("99/100", "mobile speed test, Sep 2026"), ("Live", "official website")],
                    [("btn-open", "Visit the website", 1), ("btn-docs", "What I did", 0)]),
     "imc-prosperity-4-case-study": ("SIMULATION · TOP 4%", "violet", "IMC Prosperity 4", "2026 · Python · solo entry as Tomato Cartel",
-                   ["Five rounds of algorithmic trading in a", "simulated market, and what the tests got wrong."],
-                   [("750th", "of 18,803 entries"), ("5", "rounds"), ("6 of 10", "categories dropped")],
+                   ["I wrote code that trades in a simulated", "market, among 18,803 entries."],
+                   [("750th", "of 18,803 entries"), ("5", "rounds"), ("6 of 10", "product groups left out")],
                    [("btn-rounds", "Round by round", 1), ("btn-audit", "Backtest audit", 0)]),
     "prosperity-fidelity": ("OPEN SOURCE · MIT", "violet", "prosperity-fidelity", "Python 3.10+ · command line",
-                   ["How much can you trust your", "IMC Prosperity 4 backtest?"],
-                   [("99.7%", "of fills matched, round 1"), ("4", "official runs replayed"), ("3", "pull requests upstream")],
+                   ["Why didn't my trading results", "match the official ones?"],
+                   [("2.1%", "biggest difference in profit"), ("4", "official results checked"), ("3", "fixes sent to another project")],
                    [("btn-install", "Install", 1), ("btn-findings", "What I found", 0)]),
     "cisco-campus-network-case-study": ("ACADEMIC SIMULATION", "soft", "Campus network", "Dec 2025 · Cisco Packet Tracer",
-                   ["A university network with four buildings,", "designed, configured and tested."],
-                   [("9", "VLANs"), ("~520", "wired connections"), ("0%", "packet loss in saved pings")],
+                   ["The network for a made-up campus,", "designed and tested in a simulator."],
+                   [("9", "separate networks"), ("~520", "wired connections"), ("4", "buildings")],
                    [("btn-pdf", "Open the PDF brief", 1), ("btn-plan", "VLAN plan", 0)]),
 }
 
