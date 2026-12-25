@@ -24,6 +24,7 @@ I use AI coding tools in my projects. I decide what to build, check the results 
 
 | Project | What you can explore |
 | --- | --- |
+| [Job Desk](https://daniph04.github.io/job-desk/) | I'm looking for my first full-time job and it was hard to keep track, so I made a small app that reads job ads and tells me which ones could fit and why. |
 | [prosperity-fidelity](https://github.com/daniph04/prosperity-fidelity) | My test results didn't always match the official ones in a trading competition. I made a small tool to find out where they start to differ. |
 | [IMC Prosperity 4](https://github.com/daniph04/imc-prosperity-4-case-study) | A global competition where you write code that trades in a simulated market. I entered on my own and finished **750th of 18,803**. |
 | [Campus network](https://github.com/daniph04/cisco-campus-network-case-study) | A class project: the network for a made-up campus with four buildings, built and tested in a simulator. |
