@@ -107,7 +107,7 @@ box = (f'<rect x="72" y="476" width="{W - 144}" height="62" rx="24" fill="{PANEL
 b.append(fade(box, 1.0))
 b.append(fade(t(W / 2, 568, "Click to chat with DANI, the assistant on my site", 14, MUTE, 400, SANS, 'text-anchor="middle"'), 1.2))
 write("hero.svg", frame(W, H, "\n".join(b),
-      "Daniel Peña Hartwig. IT and AI at Carroll University, open to work from May 2027. IT and AI intern at damecode, helped ten areas of a company with repetitive tasks; "
+      "Daniel Peña Hartwig. IT and AI at Carroll University, open to work from May 2027. IT and AI intern at damecode, helped different areas of a company with repetitive tasks; "
       "builds and maintains the Tenerife Next Academy website; 750th of 18,803 in IMC Prosperity 4. Click to chat with DANI."))
 
 # ---------------------------------------------------------------- buttons
@@ -146,9 +146,9 @@ label("label-offline.svg", "Outside of work")
 TAG = {"accent": ACC, "violet": "#c4b5fd", "amber": AMBER, "soft": SOFT}
 cards = [
     ("damecode", "INTERNSHIP", "accent", "IT &amp; AI intern · damecode", "Jun – Jul 2026 · for Grupo Herencia",
-     "Interviewed ten business functions, then built Excel/VBA finance workflows, tender and HR document tools and support reports, with human review.",
+     "Talked with people from different areas about their work, and helped with the repetitive part using Excel and Python. A person always checks the result.",
      "Details on my site"),
-    ("tenerife-next-academy", "LIVE WEBSITE", "accent", "Tenerife Next Academy", "Since Nov 2024 · Next.js · TypeScript · Vercel",
+    ("tenerife-next-academy", "LIVE WEBSITE", "accent", "Tenerife Next Academy", "Since Nov 2025 · Next.js · TypeScript · Vercel",
      "The English and Spanish website of a soccer training program. I build it with AI coding tools and keep it updated with the owner.",
      "Read the case study"),
     ("imc-prosperity-4", "SIMULATION · TOP 4%", "violet", "IMC Prosperity 4", "2026 · Python · solo entry",
@@ -238,7 +238,7 @@ projects = {
                    ["Which trade really helps you win", "your fantasy basketball league?"],
                    [("11", "NBA seasons backtested"), ("1,320", "simulated leagues"), ("+3.2 pts", "title odds from one trade")],
                    [("btn-open", "Open Title Odds", 1), ("btn-video", "Watch the video", 0)]),
-    "tenerife-next-academy-case-study": ("LIVE WEBSITE · CASE STUDY", "accent", "Tenerife Next Academy", "Since Nov 2024 · Next.js · TypeScript · Vercel",
+    "tenerife-next-academy-case-study": ("LIVE WEBSITE · CASE STUDY", "accent", "Tenerife Next Academy", "Since Nov 2025 · Next.js · TypeScript · Vercel",
                    ["The website of a soccer training program,", "in English and Spanish."],
                    [("2", "languages"), ("99/100", "mobile speed test, Sep 2026"), ("Live", "official website")],
                    [("btn-open", "Visit the website", 1), ("btn-docs", "What I did", 0)]),
